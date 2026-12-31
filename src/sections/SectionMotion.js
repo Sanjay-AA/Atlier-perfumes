@@ -1,5 +1,18 @@
+import { bottleDepth } from './BottleDepth.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+export function handPosition(portrait) {
+  // Invert object-fit: cover using the portrait's hand position.
+  const { offsetWidth: w, offsetHeight: h, offsetLeft: left } = portrait;
+  const [px, py] = getComputedStyle(portrait).objectPosition.split(' ').map(n => parseFloat(n) / 100);
+  const unit = Math.max(w / 470, h / 836);
+  return {
+    x: left + (w - 470 * unit) * px + 109 * unit,
+    y: (h - 836 * unit) * py + 379 * unit,
+    height: 214 * unit,
+  };
+}
 
 export function sectionMotion(first) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -19,15 +32,7 @@ export function sectionMotion(first) {
     let origin, destination;
 
     function measure() {
-      // Invert object-fit: cover using the portrait's hand position.
-      const { offsetWidth: w, offsetHeight: h, offsetLeft: left } = portrait;
-      const [px, py] = getComputedStyle(portrait).objectPosition.split(' ').map(n => parseFloat(n) / 100);
-      const unit = Math.max(w / 470, h / 836);
-      origin = {
-        x: left + (w - 470 * unit) * px + 109 * unit,
-        y: (h - 836 * unit) * py + 379 * unit,
-        height: 214 * unit,
-      };
+      origin = handPosition(portrait);
       destination = {
         x: room.offsetWidth / 2 + innerWidth * 0.18,
         y: runway.offsetTop + runway.offsetHeight - first.offsetHeight / 2,
@@ -35,19 +40,40 @@ export function sectionMotion(first) {
       };
     }
 
+    const shadow = document.createElement('div');
+    shadow.className = 'landing-shadow';
+    runway.prepend(shadow);
+    let depth;
+    function prepare() {
+      depth = bottleDepth(flyer);
+      if (depth) {
+        flyer.style.opacity = '0';
+        fly(entry);
+      }
+    }
+
     function fly({progress: p}) {
-      const lift = clamp(p / 0.18);
-      const t = gsap.parseEase('power1.inOut')(clamp((p - 0.09) / 0.91));
+      const t = gsap.parseEase('sine.inOut')(clamp((p - 0.04) / 0.96));
       const arc = Math.sin(Math.PI * t);
-      const bend = Math.sin(Math.PI * Math.sqrt(t));
-      const x = mix(origin.x, destination.x, t) - innerWidth * 0.14 * Math.sin(2 * Math.PI * t);
-      const y = mix(origin.y, destination.y, t) - innerHeight * (0.06 * lift * (1-t) + 0.1 * arc);
-      const size = mix(origin.height, destination.height, t) * (1 + 0.34 * arc);
-      flyer.style.height = size + 'px';
-      flyer.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) perspective(1100px) rotateZ(${-19*bend + 23*arc}deg) rotateY(${-55*Math.sin(2*Math.PI*t)}deg) rotateX(${12*arc}deg)`;
-      flyer.style.opacity = clamp(p / 0.075) * clamp((1-p) / 0.04);
+      const swing = Math.sin(2 * Math.PI * t);
+      const x = mix(origin.x, destination.x, t) - innerWidth * 0.054 * swing;
+      const y = mix(origin.y, destination.y, t) - innerHeight * (0.043 * Math.sin(Math.PI*p) + 0.03*arc);
+      // Move toward the lens before easing down to the display surface.
+      const size = mix(origin.height, destination.height, t) / (1 - 0.32 * arc);
+      const object = depth?.canvas ?? flyer;
+      const alpha = clamp(p / 0.075) * clamp((1-p) / 0.04);
+      object.style.opacity = alpha;
+      if (alpha > 0) {
+        object.style.height = size * (depth ? 2/1.75 : 1) + 'px';
+        object.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-10*swing}deg)`;
+        depth?.draw(-0.91*swing, -0.23*arc + 0.08*swing, arc);
+      }
+      shadow.style.opacity = clamp((p - 0.54) / 0.34) * clamp((1-p)/0.04);
+      shadow.style.transform = `translateX(-50%) scale(${1 + arc})`;
       cover.style.opacity = clamp(1 - p / 0.19);
-      first.style.visibility = p < 0.96 ? 'hidden' : '';
+      first.style.visibility = p < 0.78 ? 'hidden' : '';
+      first.lastElementChild.style.opacity = clamp((p - 0.78) / 0.22);
+      first.style.setProperty('--contact', clamp((p - 0.96)/0.04));
       first.firstElementChild.style.opacity = clamp((p - 0.96) / 0.04);
       captions.forEach(el => { el.style.opacity = clamp((p - 0.64) / 0.31); });
       room.style.opacity = clamp((p - 0.1) / 0.5);
@@ -60,6 +86,8 @@ export function sectionMotion(first) {
       onUpdate: fly, onRefresh(self) { measure(); fly(self); },
     });
     fly(entry);
+    if (flyer.complete && flyer.naturalWidth) prepare();
+    else flyer.addEventListener('load', prepare, {once:true});
     const observer = new ResizeObserver(() => { measure(); fly(entry); });
     observer.observe(runway);
 
@@ -71,11 +99,18 @@ export function sectionMotion(first) {
     return () => {
       observer.disconnect();
       captions.forEach(el => { el.style.opacity = ''; });
+      flyer.removeEventListener('load', prepare);
+      shadow.remove();
+      depth?.dispose();
       flyer.remove();
       cover.classList.remove('stationary');
       cover.style.opacity = room.style.transform = room.style.opacity = room.style.pointerEvents = '';
-      first.style.visibility = first.firstElementChild.style.opacity = '';
+      first.style.removeProperty('--contact');
+      first.style.visibility = first.lastElementChild.style.opacity = first.firstElementChild.style.opacity = '';
     };
   });
 }
+
+
+
 

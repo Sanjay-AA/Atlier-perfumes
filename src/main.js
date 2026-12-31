@@ -1,3 +1,4 @@
+import { heroIntro } from './sections/HeroIntro.js';
 import './styles/main.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -26,7 +27,7 @@ function applyBrandConfig() {
 }
 
 function preloadAssets(onProgress) {
-  const urls = [BRAND.heroModelImage, BRAND.storyModelImage];
+  const urls = [BRAND.heroModelImage, '/assets/bottle-1.webp', BRAND.storyModelImage];
   let loaded = 0;
 
   const tick = () => {
@@ -116,6 +117,7 @@ async function init() {
 
   // Reveal site from black
   requestAnimationFrame(() => {
+    heroIntro();
     document.body.classList.remove('is-loading');
     loaderEl?.classList.add('is-done');
 
@@ -123,4 +125,5 @@ async function init() {
 }
 
 init();
+
 

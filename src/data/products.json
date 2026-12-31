@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ambre-solaire",
+    "index": "01",
+    "name": "Ambre Solaire",
+    "subtitle": "Eau de Parfum",
+    "scentFamily": "Warm Amber & Resin",
+    "description": "Molten benzoin and saffron-kissed skin wrapped in burnished sandalwood and golden labdanum.",
+    "notes": {
+      "top": "Saffron, Bergamot Peel, Pink Pepper",
+      "heart": "Golden Labdanum, Orris Butter, Jasmine Sambac",
+      "base": "Mysore Sandalwood, Benzoin, Smoked Vanilla"
+    },
+    "size": "100 ML",
+    "price": 14500,
+    "liquidColor": "#d9a25f",
+    "glassTint": "#fff5e6",
+    "mistColor": "#e3ba7d",
+    "capStyle": "sculpted-gold",
+    "silhouette": "wrap",
+    "propType": "resin",
+    "modelPath": "/models/bottle-1.glb"
+  },
+  {
+    "id": "iris-corset",
+    "index": "02",
+    "name": "Iris Corset",
+    "subtitle": "Eau de Parfum",
+    "scentFamily": "Powdery Floral & Musk",
+    "description": "Fluted glass holding three-year aged iris root, luminous neroli, and sheer cashmere musk.",
+    "notes": {
+      "top": "White Neroli, Mandarin Zest",
+      "heart": "Florentine Iris, Mimosa, White Tea",
+      "base": "Cashmere Musk, Ambrette Seed, Cedar"
+    },
+    "size": "100 ML",
+    "price": 16200,
+    "liquidColor": "#e3aa66",
+    "glassTint": "#fff8ee",
+    "mistColor": "#edd0a3",
+    "capStyle": "silver-sphere",
+    "silhouette": "fluted",
+    "propType": "flowers",
+    "modelPath": "/models/bottle-2.glb"
+  },
+  {
+    "id": "rouge-velours",
+    "index": "03",
+    "name": "Rouge Velours",
+    "subtitle": "Eau de Parfum",
+    "scentFamily": "Spiced Crimson Oud",
+    "description": "Deep damask rose steeped in cardamom, blood orange, and dark-roasted oud wood.",
+    "notes": {
+      "top": "Blood Orange, Black Cardamom, Clove",
+      "heart": "Damask Rose, Pimento, Red Plum",
+      "base": "Assam Oud, Patchouli, Leather"
+    },
+    "size": "100 ML",
+    "price": 18900,
+    "liquidColor": "#8f0e1c",
+    "glassTint": "#5e0914",
+    "mistColor": "#b83240",
+    "capStyle": "faceted-gold",
+    "silhouette": "square",
+    "propType": "wood",
+    "modelPath": "/models/bottle-3.glb"
+  },
+  {
+    "id": "nuit-azur",
+    "index": "04",
+    "name": "Nuit Azur",
+    "subtitle": "Eau de Parfum",
+    "scentFamily": "Mineral Aquatic & Woods",
+    "description": "Midnight sea salt and crushed juniper colliding with cool slate, incense, and blue cypress.",
+    "notes": {
+      "top": "Juniper Berry, Sea Salt, Elemi",
+      "heart": "Blue Cypress, Frankincense, Violet Leaf",
+      "base": "Driftwood, Ambergris, Vetiver"
+    },
+    "size": "100 ML",
+    "price": 15800,
+    "liquidColor": "#16467a",
+    "glassTint": "#0b2a52",
+    "mistColor": "#4f86c6",
+    "capStyle": "chrome-atomizer",
+    "silhouette": "twisted",
+    "propType": "wood",
+    "modelPath": "/models/bottle-4.glb"
+  },
+  {
+    "id": "rose-amethyste",
+    "index": "05",
+    "name": "Rose Améthyste",
+    "subtitle": "Eau de Parfum",
+    "scentFamily": "Velvet Fruit & Blossom",
+    "description": "Crushed blackcurrant and peony swirl through translucent plum blossom and warm tonka.",
+    "notes": {
+      "top": "Blackcurrant Bud, Lychee, Pink Pepper",
+      "heart": "Peony, Plum Blossom, Centifolia Rose",
+      "base": "Roasted Tonka, White Patchouli, Musk"
+    },
+    "size": "100 ML",
+    "price": 16500,
+    "liquidColor": "#b44c7a",
+    "glassTint": "#d97aa8",
+    "mistColor": "#cf759d",
+    "capStyle": "crystal-sculpt",
+    "silhouette": "swirl",
+    "propType": "flowers",
+    "modelPath": "/models/bottle-5.glb"
+  },
+  {
+    "id": "vetiver-emeraude",
+    "index": "06",
+    "name": "Vétiver Émeraude",
+    "subtitle": "Extrait de Parfum",
+    "scentFamily": "Green Botanical & Chypre",
+    "description": "Rain-washed fig leaf and galbanum anchored by Haitian vetiver, oakmoss, and crisp cedar.",
+    "notes": {
+      "top": "Crushed Fig Leaf, Galbanum, Green Mandarin",
+      "heart": "Angelica Root, Cypress, Clary Sage",
+      "base": "Haitian Vetiver, Oakmoss, Virginia Cedar"
+    },
+    "size": "100 ML",
+    "price": 19500,
+    "liquidColor": "#1d6b3c",
+    "glassTint": "#2b8a52",
+    "mistColor": "#4da670",
+    "capStyle": "crystal-diamond",
+    "silhouette": "teardrop",
+    "propType": "leaves",
+    "modelPath": "/models/bottle-6.glb"
+  }
+]
